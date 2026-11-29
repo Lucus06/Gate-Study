@@ -1,0 +1,50 @@
+{
+  "CS": {
+    "Important Formulas": [
+      {"front": "Time complexity of binary search", "back": "O(log n)"},
+      {"front": "Time complexity of quick sort (best case)", "back": "O(n log n)"},
+      {"front": "Height of a binary tree with n nodes", "back": "floor(log2(n+1)) - 1"},
+      {"front": "Recurrence for merge sort", "back": "T(n) = 2T(n/2) + O(n)"},
+      {"front": "Page replacement algorithms", "back": "Optimal, LRU, FIFO, ARC"}
+    ],
+    "Important Concepts": [
+      {"front": "Difference between RISC and CISC", "back": "RISC: Reduced instruction set, fixed length, many registers. CISC: Complex instruction set, variable length, fewer registers."},
+      {"front": "Types of OS Deadlocks", "back": "1. Mutual exclusion 2. Hold and wait 3. No preemption 4. Circular wait"},
+      {"front": "ACID properties of transactions", "back": "Atomicity, Consistency, Isolation, Durability"}
+    ],
+    "Numerical Values": [
+      {"front": "Cache hit ratio formula", "back": "Hit Rate = Cache Hits / (Cache Hits + Cache Misses)"},
+      {"front": "Branch prediction accuracy in modern processors", "back": ">95%"},
+      {"front": "Typical CPU cache levels", "back": "L1: 32-64KB, L2: 256KB-8MB, L3: 2-32MB"}
+    ]
+  },
+  "EE": {
+    "Transformer Formulas": [
+      {"front": "EMF induced in transformer", "back": "E = 4.44 f N phi_max"},
+      {"front": "Transform ratio", "back": "N1/N2 = V1/V2 = I2/I1"}
+    ],
+    "Motor Constants": [
+      {"front": " Synchronous speed (Ns)", "back": "Ns = 120f/P (rpm)"},
+      {"front": " Torque constant (Kt)", "back": "Kt = 60/(2*pi) * (T/I)"},
+      {"front": " Slip in induction motor", "back": "s = (Ns - Nr) / Ns"}
+    ]
+  },
+  "ME": {
+    "Thermodynamics": [
+      {"front": "Carnot efficiency", "back": "eta = 1 - T_low/T_high"},
+      {"front": "Entropy change (reversible process)", "back": "Delta S = Q_rev/T"},
+      {"front": "Stefan-Boltzmann law", "back": "P = epsilon*sigma*A*T^4"}
+    ],
+    "Fluid Mechanics": [
+      {"front": "Reynolds number", "back": "Re = rho*V*D/mu"},
+      {"front": "Bernoulli equation", "back": "P/rho*g + V^2/2g + z = constant"},
+      {"front": "Manning formula", "back": "V = (1/n) * R^(2/3) * S^(1/2)"},
+      {"front": "Darcy-Weisbach loss", "back": "h_f = f*L*V^2/(2*g*D)"}
+    ],
+    "Strength of Materials": [
+      {"front": "bending stress formula", "back": "sigma = M*y/I"},
+      {"front": "Torsional shear stress", "back": "tau = T*r/J"},
+      {"front": "Deflection of cantilever beam", "back": "delta = P*L^3/(3*E*I)"}
+    ]
+  }
+}

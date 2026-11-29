@@ -1,0 +1,24 @@
+services:
+  - type: background
+    name: gate-study-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scheduler.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: USER_ID
+        sync: false
+      - key: DAILY_TIME
+        value: "09:00"
+      - key: GATE_SUBJECT
+        value: "CS"
+      - key: STUDY_MODE
+        value: "mcq"
+
+# To deploy to Render:
+# 1. Push to GitHub
+# 2. Create account at render.com
+# 3. New → Background Worker
+# 4. Connect your repo
+# 5. Add environment variables

@@ -1,0 +1,90 @@
+{
+  "CS": {
+    "Engineering Mathematics": [
+      {
+        "question": "The eigenvalues of the matrix [[3, 1], [0, 3]] are:",
+        "options": ["A) 2, 4", "B) 3, 3", "C) 1, 5", "D) 0, 6"],
+        "answer": "B",
+        "explanation": "For a triangular matrix, eigenvalues are the diagonal elements: 3 and 3 (repeated)."
+      },
+      {
+        "question": "In a group (Z, +), which of the following is not a subgroup?",
+        "options": ["A) Set of even integers", "B) Set of integers divisible by 5", "C) Set of odd integers", "D) Set of integers divisible by 3"],
+        "answer": "C",
+        "explanation": "The set of odd integers is not closed under addition: odd + odd = even."
+      }
+    ],
+    "Digital Logic": [
+      {
+        "question": "How many rows are there in a truth table with n inputs?",
+        "options": ["A) n", "B) 2n", "C) 2^n", "D) n^2"],
+        "answer": "C",
+        "explanation": "Each input can be 0 or 1, so there are 2^n possible combinations."
+      },
+      {
+        "question": "The minimum number of D flip-flops needed to implement a modulo-5 counter is:",
+        "options": ["A) 2", "B) 3", "C) 4", "D) 5"],
+        "answer": "B",
+        "explanation": "2^n ≥ 5, so minimum n = 3 (since 2^2 = 4 < 5, but 2^3 = 8 ≥ 5)."
+      }
+    ],
+    "Algorithms": [
+      {
+        "question": "The worst-case time complexity of binary search is:",
+        "options": ["A) O(n)", "B) O(n log n)", "C) O(log n)", "D) O(n^2)"],
+        "answer": "C",
+        "explanation": "Binary search halves the search space each iteration, giving logarithmic complexity."
+      },
+      {
+        "question": "Which sorting algorithm has the best average-case time complexity?",
+        "options": ["A) Bubble sort", "B) Quick sort", "C) Merge sort", "D) Heap sort"],
+        "answer": "C",
+        "explanation": "Merge sort has O(n log n) time complexity in all cases, making it optimal for average/worst case."
+      }
+    ],
+    "Data Structures": [
+      {
+        "question": "The height of a complete binary tree with n nodes is:",
+        "options": ["A) log₂n", "B) ⌊log₂n⌋", "C) ⌈log₂n⌉", "D) ⌊log₂(n+1)⌋ - 1"],
+        "answer": "D",
+        "explanation": "Height of a complete binary tree = floor(log2(n+1)) - 1"
+      }
+    ]
+  },
+  "EE": {
+    "Electrical Machines": [
+      {
+        "question": "The efficiency of a synchronous motor is maximum when:",
+        "options": ["A) Power factor = 0.5 lagging", "B) Power factor = 0.8 lagging", "C) Power factor = 1 (unity)", "D) Power factor = 0.707 lagging"],
+        "answer": "C",
+        "explanation": "Maximum efficiency occurs when the power factor is unity, as losses are minimized."
+      }
+    ],
+    "Power Systems": [
+      {
+        "question": "The per unit impedance of a synchronous machine is given by:",
+        "options": ["A) Z_pu = Z_actual / Z_base", "B) Z_pu = Z_base / Z_actual", "C) Z_pu = Z_actual × Z_base", "D) Z_pu = Z_actual + Z_base"],
+        "answer": "A",
+        "explanation": "Per unit values are calculated by dividing actual value by base value."
+      }
+    ]
+  },
+  "ME": {
+    "Thermodynamics": [
+      {
+        "question": "The efficiency of a Carnot cycle depends on:",
+        "options": ["A) Working fluid", "B) Temperature limits only", "C) Pressure limits only", "D) Volume limits only"],
+        "answer": "B",
+        "explanation": "Carnot efficiency = 1 - T_low/T_high, depends only on temperature limits."
+      }
+    ],
+    "Fluid Mechanics": [
+      {
+        "question": "Bernoulli's equation is applicable for:",
+        "options": ["A) Non-viscous flow", "B) Viscous flow", "C) Compressible flow", "D) Supercritical flow"],
+        "answer": "A",
+        "explanation": "Bernoulli's equation assumes non-viscous, incompressible, steady flow."
+      }
+    ]
+  }
+}
