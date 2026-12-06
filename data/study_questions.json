@@ -12,6 +12,24 @@
         "options": ["A) Set of even integers", "B) Set of integers divisible by 5", "C) Set of odd integers", "D) Set of integers divisible by 3"],
         "answer": "C",
         "explanation": "The set of odd integers is not closed under addition: odd + odd = even."
+      },
+      {
+        "question": "The rank of a 3×3 matrix with determinant zero is:",
+        "options": ["A) 0", "B) 1", "C) 2", "D) Cannot be determined"],
+        "answer": "C",
+        "explanation": "A square matrix has non-zero determinant only if it's full rank. Since det=0, rank < 3."
+      },
+      {
+        "question": "The probability of getting exactly 2 heads in 5 tosses of a fair coin is:",
+        "options": ["A) 1/32", "B) 5/32", "C) 10/32", "D) 1/16"],
+        "answer": "C",
+        "explanation": "C(5,2) × (1/2)^2 × (1/2)^3 = 10 × 1/32 = 10/32"
+      },
+      {
+        "question": "The derivative of sin(x²) with respect to x is:",
+        "options": ["A) 2x sin(x²)", "B) 2x cos(x²)", "C) cos(x²)", "D) 2cos(x)"],
+        "answer": "B",
+        "explanation": "Using chain rule: d/dx[sin(x²)] = cos(x²) × 2x = 2x cos(x²)"
       }
     ],
     "Digital Logic": [
@@ -26,6 +44,46 @@
         "options": ["A) 2", "B) 3", "C) 4", "D) 5"],
         "answer": "B",
         "explanation": "2^n ≥ 5, so minimum n = 3 (since 2^2 = 4 < 5, but 2^3 = 8 ≥ 5)."
+      },
+      {
+        "question": "The Boolean expression A'B + AB' + AB simplifies to:",
+        "options": ["A) A XOR B", "B) A XNOR B", "C) A AND B", "D) A OR B"],
+        "answer": "A",
+        "explanation": "A'B + AB' = A XOR B. Adding AB gives A'B + AB' + AB = A'B + A(B'+B) = A'B + A = A + B"
+      }
+    ],
+    "Computer Organization": [
+      {
+        "question": "In a RISC architecture, the number of machine cycles required for an instruction can be:",
+        "options": ["A) Always 1", "B) Variable from 1 to 5", "C) Always 2", "D) Variable from 1 to 10"],
+        "answer": "B",
+        "explanation": "RISC instructions can be executed in 1-5 cycles, with most taking only 1 cycle."
+      },
+      {
+        "question": "The cache hit ratio is 0.9 and hit time is 2 ns. Miss penalty is 10 ns. The average memory access time is:",
+        "options": ["A) 2.8 ns", "B) 3.8 ns", "C) 11 ns", "D) 12 ns"],
+        "answer": "A",
+        "explanation": "AMAT = Hit time + Miss rate × Miss penalty = 2 + 0.1×10 = 3 ns"
+      }
+    ],
+    "Programming and Data Structures": [
+      {
+        "question": "Which of the following data structures is NOT a linear data structure?",
+        "options": ["A) Array", "B) Linked List", "C) Stack", "D) Tree"],
+        "answer": "D",
+        "explanation": "Tree is hierarchical (non-linear), while Array, Linked List, Stack are linear."
+      },
+      {
+        "question": "The worst-case time complexity of searching in a hash table with open addressing is:",
+        "options": ["A) O(1)", "B) O(n)", "C) O(log n)", "D) O(n log n)"],
+        "answer": "B",
+        "explanation": "In worst case, all keys collide and form a linked list - O(n) search time."
+      },
+      {
+        "question": "The height of a complete binary tree with n nodes is:",
+        "options": ["A) log₂n", "B) ⌊log₂n⌋", "C) ⌈log₂n⌉", "D) ⌊log₂(n+1)⌋ - 1"],
+        "answer": "D",
+        "explanation": "Height of a complete binary tree = floor(log2(n+1)) - 1"
       }
     ],
     "Algorithms": [
@@ -40,50 +98,146 @@
         "options": ["A) Bubble sort", "B) Quick sort", "C) Merge sort", "D) Heap sort"],
         "answer": "C",
         "explanation": "Merge sort has O(n log n) time complexity in all cases, making it optimal for average/worst case."
-      }
-    ],
-    "Data Structures": [
+      },
       {
-        "question": "The height of a complete binary tree with n nodes is:",
-        "options": ["A) log₂n", "B) ⌊log₂n⌋", "C) ⌈log₂n⌉", "D) ⌊log₂(n+1)⌋ - 1"],
-        "answer": "D",
-        "explanation": "Height of a complete binary tree = floor(log2(n+1)) - 1"
-      }
-    ]
-  },
-  "EE": {
-    "Electrical Machines": [
-      {
-        "question": "The efficiency of a synchronous motor is maximum when:",
-        "options": ["A) Power factor = 0.5 lagging", "B) Power factor = 0.8 lagging", "C) Power factor = 1 (unity)", "D) Power factor = 0.707 lagging"],
-        "answer": "C",
-        "explanation": "Maximum efficiency occurs when the power factor is unity, as losses are minimized."
-      }
-    ],
-    "Power Systems": [
-      {
-        "question": "The per unit impedance of a synchronous machine is given by:",
-        "options": ["A) Z_pu = Z_actual / Z_base", "B) Z_pu = Z_base / Z_actual", "C) Z_pu = Z_actual × Z_base", "D) Z_pu = Z_actual + Z_base"],
-        "answer": "A",
-        "explanation": "Per unit values are calculated by dividing actual value by base value."
-      }
-    ]
-  },
-  "ME": {
-    "Thermodynamics": [
-      {
-        "question": "The efficiency of a Carnot cycle depends on:",
-        "options": ["A) Working fluid", "B) Temperature limits only", "C) Pressure limits only", "D) Volume limits only"],
+        "question": "The number of edges in a spanning tree of a connected graph with n vertices is:",
+        "options": ["A) n", "B) n-1", "C) n+1", "D) n(n-1)"],
         "answer": "B",
-        "explanation": "Carnot efficiency = 1 - T_low/T_high, depends only on temperature limits."
+        "explanation": "A spanning tree connects all n vertices with exactly n-1 edges."
       }
     ],
-    "Fluid Mechanics": [
+    "Theory of Computation": [
       {
-        "question": "Bernoulli's equation is applicable for:",
-        "options": ["A) Non-viscous flow", "B) Viscous flow", "C) Compressible flow", "D) Supercritical flow"],
+        "question": "The number of states in a minimal DFA for the language {w | w contains '01' as substring} over {0,1} is:",
+        "options": ["A) 2", "B) 3", "C) 4", "D) 5"],
+        "answer": "C",
+        "explanation": "States: start(seen nothing), seen 0, seen 01, dead state. Total 4 states."
+      },
+      {
+        "question": "Which of the following languages is context-free but not regular?",
+        "options": ["A) {a^n b^n | n ≥ 0}", "B) {a^n b^m | n, m ≥ 0}", "C) {a^n b^n c^m | n, m ≥ 0}", "D) {a^n | n ≥ 0}"],
         "answer": "A",
-        "explanation": "Bernoulli's equation assumes non-viscous, incompressible, steady flow."
+        "explanation": "{a^n b^n} is context-free (can be generated by CFG) but not regular (pumping lemma)."
+      },
+      {
+        "question": "Regular expression (0+1)*0(0+1)* recognizes the language:",
+        "options": ["A) All binary strings ending with 0", "B) All binary strings ending with 1", "C) All binary strings containing 0", "D) All binary strings starting with 0"],
+        "answer": "C",
+        "explanation": "(0+1)* matches any string, followed by 0, followed by (0+1)* matches any string. Thus any string containing at least one '0'."
+      }
+    ],
+    "Operating System": [
+      {
+        "question": "In a demand paging system, the effective access time is:",
+        "options": ["A) t_a + t_m × p", "B) t_m + t_a × p", "C) t_a × p + t_m × (1-p)", "D) t_m × p + t_a × (1-p)"],
+        "answer": "D",
+        "explanation": "Effective time = page hit time × (1-p) + page fault service time × p = t_a(1-p) + t_m(p)."
+      },
+      {
+        "question": "The minimum number of pages that must be allocated for a page size of 8 KB to store a 64 KB program is:",
+        "options": ["A) 4", "B) 8", "C) 64", "D) 512"],
+        "answer": "B",
+        "explanation": "64 KB program / 8 KB page size = 8 pages minimum."
+      },
+      {
+        "question": "Which scheduling algorithm is preemptive?",
+        "options": ["A) FCFS", "B) SJF", "C) Priority", "D) RR (Round Robin)"],
+        "answer": "D",
+        "explanation": "Round Robin is preemptive as it forces context switch after time quantum."
+      },
+      {
+        "question": "The number of levels in a B+-tree of order m with n leaves is approximately:",
+        "options": ["A) log_m(n)", "B) log_{m-1}(n)", "C) log_m(n+1)", "D) log_{m-1}(n+1)"],
+        "answer": "B",
+        "explanation": "The height of B-tree is roughly log_{m-1}(number of keys)"
+      }
+    ],
+    "Database": [
+      {
+        "question": "In relational algebra, the degree of the result of a projection operation is:",
+        "options": ["A) Number of columns in the relation", "B) Number of tuples", "C) Number of attributes in the select list", "D) Same as original relation"],
+        "answer": "C",
+        "explanation": "Projection selects specific columns - result has degree equal to number of attributes selected."
+      },
+      {
+        "question": "The three-valued logic (3VL) introduces three truth values: TRUE, FALSE, and UNKNOWN. Which of the following is TRUE?",
+        "options": ["A) NULL = NULL", "B) NULL > 10", "C) NULL WHERE NULL", "D) NULL IS NULL"],
+        "answer": "D",
+        "explanation": "NULL IS NULL evaluates to TRUE in SQL. NULL = NULL evaluates to UNKNOWN."
+      },
+      {
+        "question": "A relation R has 10 tuples and 5 attributes. The maximum number of tuples in the projection of R on 3 attributes is:",
+        "options": ["A) 3", "B) 5", "C) 10", "D) 50"],
+        "answer": "C",
+        "explanation": "Projection cannot increase number of tuples. Max is original count = 10."
+      }
+    ],
+    "Computer Networks": [
+      {
+        "question": "The most suitable protocol for a file transfer application is:",
+        "options": ["A) UDP", "B) TCP", "C) ICMP", "D) ARP"],
+        "answer": "B",
+        "explanation": "TCP provides reliable, ordered delivery needed for file transfer."
+      },
+      {
+        "question": "In IPv4, Classless Inter-Domain Routing (CIDR) notation 192.168.1.0/24 represents:",
+        "options": ["A) Network with 256 hosts", "B) Network with 510 hosts", "C) Network with 128 hosts", "D) Network with 65534 hosts"],
+        "answer": "B",
+        "explanation": "/24 means 32-24=8 bits for hosts = 2^8-2 = 254 usable hosts (plus 2 reserved = 256 total)."
+      },
+      {
+        "question": "The window size in TCP that uses 32 bits for sequence number and 16 bits for window is:",
+        "options": ["A) 2^16 bytes", "B) 2^32 bytes", "C) 8 KB", "D) 64 KB"],
+        "answer": "D",
+        "explanation": "Window size = 2^16 = 65536 bytes = 64 KB"
+      }
+    ],
+    "Information Security": [
+      {
+        "question": "In AES, the key size is:",
+        "options": ["A) 64, 128, 256 bits", "B) 128, 192, 256 bits", "C) 56, 112, 224 bits", "D) 128, 256 bits only"],
+        "answer": "B",
+        "explanation": "AES supports key sizes of 128, 192, and 256 bits."
+      },
+      {
+        "question": "A certificate in X.509 contains all of the following EXCEPT:",
+        "options": ["A) Subject name", "B) Subject public key", "C) Subject signature", "D) Issuer signature"],
+        "answer": "B",
+        "explanation": "X.509 certificate contains subject's public key, but it's signed by issuer, not by subject."
+      },
+      {
+        "question": "The key size of RSA algorithm used for symmetric key encryption is:",
+        "options": ["A) 56 bits", "B) 128 bits", "C) 1024 bits", "D) 2048 bits"],
+        "answer": "C",
+        "explanation": "RSA uses asymmetric keys typically 1024, 2048, or 4096 bits. 56/128 are DES/AES key sizes."
+      }
+    ],
+    "Compiler Design": [
+      {
+        "question": "In lexical analysis, a token is:",
+        "options": ["A) Keyword", "B) Pattern", "C) Lexeme", "D) Name and attribute"],
+        "answer": "D",
+        "explanation": "Token is a pair of name and attributes. Lexeme is the actual character sequence."
+      },
+      {
+        "question": "The number of reduction functions in a shift-reduce parser depends on:",
+        "options": ["A) Number of terminals", "B) Number of non-terminals", "C) Number of grammar rules", "D) Number of productions"],
+        "answer": "D",
+        "explanation": "Each production rule corresponds to one reduction function."
+      }
+    ],
+    "General Aptitude": [
+      {
+        "question": "If 5 men can paint a house in 6 days, how many days will 10 men take to paint it?",
+        "options": ["A) 3 days", "B) 4 days", "C) 5 days", "D) 6 days"],
+        "answer": "A",
+        "explanation": "More men means less time. 10 men = 5×6/10 = 3 days."
+      },
+      {
+        "question": "In a certain code, 'APPLE' is written as 'BQQMF'. How will 'ORANGE' be written?",
+        "options": ["A) PSAHBJ", "B) PSBIJF", "C) PSBHJF", "D) PSBIJB"],
+        "answer": "B",
+        "explanation": "Each letter is replaced by next letter: A→B, P→Q, P→Q, L→M, E→F. Similarly for ORANGE."
       }
     ]
   }

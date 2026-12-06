@@ -1,9 +1,4 @@
-#!/usr/bin/env python3
-"""
-Daily message scheduler for GATE Study Bot.
-Run this script in the background to receive messages automatically.
-"""
-
+import asyncio
 import json
 import logging
 import os
@@ -75,7 +70,7 @@ FLASHCARDS = load_flashcards()
 SYLLABUS = load_syllabus()
 
 
-def send_daily_message():
+async def send_daily_message():
     """Send daily study message."""
     try:
         if not BOT_TOKEN or not USER_ID:
@@ -86,7 +81,6 @@ def send_daily_message():
 
         subject_data = QUESTIONS.get(GATE_SUBJECT, {})
         flashcards_data = FLASHCARDS.get(GATE_SUBJECT, {})
-        syllabus_content = SYLLABUS
 
         current_time = datetime.now().strftime("%H:%M")
 
@@ -108,7 +102,7 @@ def send_daily_message():
 
 Reply with the answer or type /daily for more!
 """
-                    bot.send_message(chat_id=int(USER_ID), text=msg, parse_mode="Markdown")
+                    await bot.send_message(chat_id=int(USER_ID), text=msg, parse_mode="Markdown")
                     logger.info(f"Sent MCQ question for {GATE_SUBJECT} at {current_time}")
 
         elif STUDY_MODE == "flashcard":
@@ -127,7 +121,7 @@ Reply with the answer or type /daily for more!
 
 Keep practicing daily! Type /daily for more!
 """
-                    bot.send_message(chat_id=int(USER_ID), text=msg, parse_mode="Markdown")
+                    await bot.send_message(chat_id=int(USER_ID), text=msg, parse_mode="Markdown")
                     logger.info(f"Sent flashcard for {GATE_SUBJECT} at {current_time}")
 
         else:
@@ -173,14 +167,19 @@ Study this section thoroughly!
 
 You can type /daily to get more topics.
 """
-            bot.send_message(chat_id=int(USER_ID), text=msg, parse_mode="Markdown")
+            await bot.send_message(chat_id=int(USER_ID), text=msg, parse_mode="Markdown")
             logger.info(f"Sent syllabus topic for {GATE_SUBJECT} at {current_time}")
 
     except Exception as e:
         logger.error(f"Error sending daily message: {e}")
 
 
-def main():
+def run_scheduler():
+    """Wrapper to run the async send_daily_message in the synchronous schedule loop."""
+    asyncio.run(send_daily_message())
+
+
+async def main():
     """Main entry point for the scheduler."""
     global DAILY_TIME, GATE_SUBJECT, STUDY_MODE
 
@@ -192,13 +191,20 @@ def main():
         logger.error("USER_ID not found in .env file - you won't receive messages")
         return
 
+    # Simple check for numeric ID
+    try:
+        int(USER_ID)
+    except ValueError:
+        logger.error(f"USER_ID '{USER_ID}' is invalid. It MUST be a numerical ID. Find it using @userinfobot")
+        return
+
     logger.info(f"Starting GATE Study Bot Scheduler")
     logger.info(f"Subject: {GATE_SUBJECT}, Mode: {STUDY_MODE}, Time: {DAILY_TIME}")
 
     # Test message
     try:
         bot = Bot(token=BOT_TOKEN)
-        bot.send_message(
+        await bot.send_message(
             chat_id=int(USER_ID),
             text=f"✅ GATE Study Bot is now active!\n\n📧 Daily messages will arrive at {DAILY_TIME}\n📚 Subject: {GATE_SUBJECT}\n🎯 Mode: {STUDY_MODE}"
         )
@@ -207,18 +213,15 @@ def main():
         logger.error(f"Failed to send test message: {e}")
 
     # Schedule daily message
-    schedule.every().day.at(DAILY_TIME).do(send_daily_message)
-
-    # Also send at startup for immediate first question
-    # send_daily_message()
+    schedule.every().day.at(DAILY_TIME).do(run_scheduler)
 
     logger.info(f"Scheduled daily message for {DAILY_TIME}")
 
     # Keep running
     while True:
         schedule.run_pending()
-        time.sleep(60)  # Check every minute
+        await asyncio.sleep(60)  # Check every minute
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

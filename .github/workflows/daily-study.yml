@@ -1,0 +1,29 @@
+name: GATE Daily Study
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # 3 AM UTC = 8:30 AM IST (adjust as needed)
+  workflow_dispatch:      # Manual trigger button
+
+jobs:
+  send-daily-message:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install python-telegram-bot python-dotenv schedule
+
+      - name: Send daily study message
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          USER_ID: ${{ secrets.USER_ID }}
+          DAILY_TIME: ${{ secrets.DAILY_TIME }}
+          GATE_SUBJECT: ${{ secrets.GATE_SUBJECT }}
+          STUDY_MODE: ${{ secrets.STUDY_MODE }}
+        run: python scheduler.py

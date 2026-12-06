@@ -12,10 +12,20 @@
       {"front": "Types of OS Deadlocks", "back": "1. Mutual exclusion 2. Hold and wait 3. No preemption 4. Circular wait"},
       {"front": "ACID properties of transactions", "back": "Atomicity, Consistency, Isolation, Durability"}
     ],
-    "Numerical Values": [
-      {"front": "Cache hit ratio formula", "back": "Hit Rate = Cache Hits / (Cache Hits + Cache Misses)"},
-      {"front": "Branch prediction accuracy in modern processors", "back": ">95%"},
-      {"front": "Typical CPU cache levels", "back": "L1: 32-64KB, L2: 256KB-8MB, L3: 2-32MB"}
+    "Operating Systems": [
+      {"front": "Banker's Algorithm", "back": "Used for deadlock avoidance"},
+      {"front": "Semaphore", "back": "Synchronization primitive"},
+      {"front": "Virtual Memory", "back": "Technique to execute programs larger than physical memory"}
+    ],
+    "Databases": [
+      {"front": "Normalization", "back": "Process of organizing data to reduce redundancy"},
+      {"front": "SQL Join types", "back": "Inner, Left, Right, Full"},
+      {"front": "Transaction Isolation Levels", "back": "Read Uncommitted, Read Committed, Repeatable Read, Serializable"}
+    ],
+    "Computer Networks": [
+      {"front": "OSI Layers", "back": "Physical, Data Link, Network, Transport, Session, Presentation, Application"},
+      {"front": "TCP vs UDP", "back": "TCP: Connection-oriented, reliable. UDP: Connectionless, fast, unreliable."},
+      {"front": "IP Address classes", "back": "A, B, C, D, E"}
     ]
   },
   "EE": {

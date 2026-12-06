@@ -102,6 +102,8 @@ Commands:
 • /change_mode - Change study mode (mcq, flashcard, syllabus)
 • /set_time - Set daily reminder time
 • /progress - Show your study progress
+• /materials - List PDF notes and PYQs
+• /get_file <name> - Download a specific file
 
 I'll send you daily questions to help you study efficiently!
 📅 Next message: {DAILY_TIME} IST
@@ -357,6 +359,71 @@ async def progress_command(update: Update, context: CallbackContext) -> None:
         await update.effective_message.reply_text(progress_text)
 
 
+async def materials_command(update: Update, context: CallbackContext) -> None:
+    """Show available study materials."""
+    materials_dir = DATA_DIR / "materials"
+
+    text = "📚 **GATE Study Materials**\n\n"
+
+    found_any = False
+
+    # Check notes
+    notes_dir = materials_dir / "notes"
+    if notes_dir.exists():
+        notes = [f.name for f in notes_dir.iterdir() if f.is_file()]
+        if notes:
+            found_any = True
+            text += "📑 **Module Notes:**\n"
+            for n in notes:
+                text += f"• {n}\n"
+            text += "\n"
+
+    # Check PYQs
+    pyqs_dir = materials_dir / "pyqs"
+    if pyqs_dir.exists():
+        pyqs = [f.name for f in pyqs_dir.iterdir() if f.is_file()]
+        if pyqs:
+            found_any = True
+            text += "📄 **Previous Year Papers:**\n"
+            for p in pyqs:
+                text += f"• {p}\n"
+            text += "\n"
+
+    if not found_any:
+        text += "⚠️ No PDF materials found in `data/materials/` yet.\n\n"
+        text += "💡 **How to add materials:**\n"
+        text += "1. Put your PDF notes in `data/materials/notes/` folder\n"
+        text += "2. Put your PYQ papers in `data/materials/pyqs/` folder\n"
+        text += "3. The bot will automatically list them here!"
+    else:
+        text += "*(Note: To get a file, type /get_file filename)*"
+
+    if update.effective_message:
+        await update.effective_message.reply_text(text, parse_mode="Markdown")
+
+
+async def get_file_command(update: Update, context: CallbackContext) -> None:
+    """Send a specific material file to the user."""
+    if not context.args:
+        await update.message.reply_text("Usage: /get_file <filename>")
+        return
+
+    filename = " ".join(context.args)
+    materials_dir = DATA_DIR / "materials"
+
+    # Search in all subdirectories
+    target_file = None
+    for root, dirs, files in os.walk(materials_dir):
+        if filename in files:
+            target_file = Path(root) / filename
+            break
+
+    if target_file and target_file.exists():
+        await update.message.reply_document(document=open(target_file, 'rb'))
+    else:
+        await update.message.reply_text(f"❌ File '{filename}' not found. Use /materials to see available files.")
+
+
 def schedule_daily_message():
     """Schedule the daily study message."""
     bot_token = os.getenv("BOT_TOKEN")
@@ -443,6 +510,8 @@ async def main():
     application.add_handler(CommandHandler("help", help_command))
     application.add_handler(CommandHandler("daily", get_daily_study))
     application.add_handler(CommandHandler("progress", progress_command))
+    application.add_handler(CommandHandler("materials", materials_command))
+    application.add_handler(CommandHandler("get_file", get_file_command))
     application.add_handler(CallbackQueryHandler(button_handler))
 
     logger.info("BOT is starting...")
